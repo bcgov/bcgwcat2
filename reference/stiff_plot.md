@@ -8,10 +8,12 @@ Create Stiff Plot
 stiff_plot(
   samples,
   group = "location_id",
-  colour = "viridis",
+  colour = "location_id",
+  colour_scale = "viridis",
   legend_position = c(0.9, 0.8),
-  legend_title = group,
+  legend_title = pretty_names(colour),
   qc_valid_only = TRUE,
+  qc_omit_outliers = FALSE,
   qc_with_alkalinity = TRUE,
   margin = 10
 )
@@ -22,12 +24,8 @@ stiff_plot(
 - samples:
 
   Data frame. Output from
-  [`fmt_minimal()`](https://bcgov.github.io/bcgwcat2/reference/fmt.md)
-  or
-  [`fetch_renmods()`](https://bcgov.github.io/bcgwcat2/reference/fetch_renmods.md).
-  If
   [`fetch_renmods()`](https://bcgov.github.io/bcgwcat2/reference/fetch_renmods.md)
-  samples will be first formatted with
+  or
   [`fmt_minimal()`](https://bcgov.github.io/bcgwcat2/reference/fmt.md).
 
 - group:
@@ -47,12 +45,18 @@ stiff_plot(
 
   Character. Title of legend. Defaults to `group`.
 
+- qc_omit_outliers:
+
+  Logical. Whether to omit outliers by looking at dominant water types
+  (see `?dominant_water_types()`). Default TRUE.
+
 - qc_with_alkalinity:
 
   Logical. Whether to use Alkalinity
   (`alkalinity_total_4.5_as_caco3_meq/l`) for HCO3
   (`bicarbonate_alkalinity_as_caco3_meq/l`) if HCO3 is missing. Default
-  TRUE. Matches behaviour of `water_type()`.
+  TRUE. Matches behaviour of
+  [`water_type()`](https://bcgov.github.io/bcgwcat2/reference/water_type.md).
 
 - margin:
 

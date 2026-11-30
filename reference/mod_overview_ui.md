@@ -5,7 +5,7 @@ Title
 ## Usage
 
 ``` r
-mod_overview_ui(id = "overview", data_types = renmods_data_types())
+mod_overview_ui(id = "overview", datasets = renmods_datasets())
 ```
 
 ## Arguments
@@ -13,8 +13,6 @@ mod_overview_ui(id = "overview", data_types = renmods_data_types())
 - id:
 
   Character. Shiny module ID
-
-- data_types:
 
 ## Value
 

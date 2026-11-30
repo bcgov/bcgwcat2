@@ -47,14 +47,17 @@
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">piper_plot</span><span class="op">(</span></span>
 <span>  <span class="va">samples</span>,</span>
 <span>  group <span class="op">=</span> <span class="st">"location_id"</span>,</span>
+<span>  colour <span class="op">=</span> <span class="st">"location_id"</span>,</span>
+<span>  colour_scale <span class="op">=</span> <span class="st">"viridis"</span>,</span>
+<span>  shape <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  shape_scale <span class="op">=</span> <span class="fl">16</span>,</span>
+<span>  size <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  size_scale <span class="op">=</span> <span class="fl">3</span>,</span>
 <span>  legend_position <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.9</span>, <span class="fl">0.8</span><span class="op">)</span>,</span>
-<span>  legend_title <span class="op">=</span> <span class="va">group</span>,</span>
+<span>  legend_title <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  qc_valid_only <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  qc_omit_outliers <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  qc_with_alkalinity <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>  point_colour <span class="op">=</span> <span class="st">"viridis"</span>,</span>
-<span>  point_shape <span class="op">=</span> <span class="fl">16</span>,</span>
-<span>  point_size <span class="op">=</span> <span class="fl">3</span>,</span>
 <span>  margin <span class="op">=</span> <span class="fl">10</span>,</span>
 <span>  scale <span class="op">=</span> <span class="fl">1</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -65,8 +68,7 @@
 
 
 <dl><dt id="arg-samples">samples<a class="anchor" aria-label="anchor" href="#arg-samples"></a></dt>
-<dd><p>Data frame. Output from <code><a href="fmt.html">fmt_minimal()</a></code> or <code><a href="fetch_renmods.html">fetch_renmods()</a></code>.
-If <code><a href="fetch_renmods.html">fetch_renmods()</a></code> samples will be first formatted with <code><a href="fmt.html">fmt_minimal()</a></code>.</p></dd>
+<dd><p>Data frame. Output from <code><a href="fetch_renmods.html">fetch_renmods()</a></code> or <code><a href="fmt.html">fmt_minimal()</a></code>.</p></dd>
 
 
 <dt id="arg-group">group<a class="anchor" aria-label="anchor" href="#arg-group"></a></dt>
@@ -94,7 +96,19 @@ water types (see <code>?dominant_water_types()</code>). Default TRUE.</p></dd>
 <dd><p>Logical. Whether to use Alkalinity
 (<code>alkalinity_total_4.5_as_caco3_meq/l</code>) for HCO3
 (<code>bicarbonate_alkalinity_as_caco3_meq/l</code>) if HCO3 is missing. Default TRUE.
-Matches behaviour of <code>water_type()</code>.</p></dd>
+Matches behaviour of <code><a href="water_type.html">water_type()</a></code>.</p></dd>
+
+
+<dt id="arg-margin">margin<a class="anchor" aria-label="anchor" href="#arg-margin"></a></dt>
+<dd><p>Numeric. Plot margin size in "pt". See <code><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">ggplot2::margin()</a></code>.</p></dd>
+
+
+<dt id="arg-scale">scale<a class="anchor" aria-label="anchor" href="#arg-scale"></a></dt>
+<dd><p>Numeric. Scale text (axes titles and tick labels).</p></dd>
+
+
+<dt id="arg-qc-valid">qc_valid<a class="anchor" aria-label="anchor" href="#arg-qc-valid"></a></dt>
+<dd><p>Logical. Keep only valid data (charge balances &lt;=10)</p></dd>
 
 
 <dt id="arg-point-colour">point_colour<a class="anchor" aria-label="anchor" href="#arg-point-colour"></a></dt>
@@ -109,18 +123,6 @@ viridis colour scale.</p></dd>
 ?<code><a href="https://ggplot2.tidyverse.org/reference/scale_shape.html" class="external-link">ggplot2::scale_shape()</a></code>. Either a single value (applied to all), or a
 vector of values the same length as the number of <code>groups</code>.</p></dd>
 
-
-<dt id="arg-margin">margin<a class="anchor" aria-label="anchor" href="#arg-margin"></a></dt>
-<dd><p>Numeric. Plot margin size in "pt". See <code><a href="https://ggplot2.tidyverse.org/reference/element.html" class="external-link">ggplot2::margin()</a></code>.</p></dd>
-
-
-<dt id="arg-scale">scale<a class="anchor" aria-label="anchor" href="#arg-scale"></a></dt>
-<dd><p>Numeric. Scale text (axes titles and tick labels).</p></dd>
-
-
-<dt id="arg-qc-valid">qc_valid<a class="anchor" aria-label="anchor" href="#arg-qc-valid"></a></dt>
-<dd><p>Logical. Keep only valid data (charge balances &lt;=10)</p></dd>
-
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
@@ -132,9 +134,6 @@ vector of values the same length as the number of <code>groups</code>.</p></dd>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># interactive()</span></span></span>
 <span class="r-in"><span><span class="va">s</span> <span class="op">&lt;-</span> <span class="fu"><a href="fetch_renmods.html">fetch_renmods</a></span><span class="op">(</span>ems_ids <span class="op">=</span> <span class="st">"E208101"</span>, date_range <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2001-01-01"</span>, <span class="st">"2015-01-01"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">piper_plot</span><span class="op">(</span><span class="va">s</span><span class="op">)</span></span></span>
-<span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="va">ss</span> <span class="op">&lt;-</span> <span class="fu"><a href="fmt.html">fmt_minimal</a></span><span class="op">(</span><span class="va">s</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu">piper_plot</span><span class="op">(</span><span class="va">ss</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span></span></span>
 </code></pre></div>
     </div>

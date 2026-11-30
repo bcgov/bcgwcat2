@@ -8,14 +8,17 @@ Create a Piper Plot
 piper_plot(
   samples,
   group = "location_id",
+  colour = "location_id",
+  colour_scale = "viridis",
+  shape = NULL,
+  shape_scale = 16,
+  size = NULL,
+  size_scale = 3,
   legend_position = c(0.9, 0.8),
-  legend_title = group,
+  legend_title = NULL,
   qc_valid_only = TRUE,
   qc_omit_outliers = TRUE,
   qc_with_alkalinity = TRUE,
-  point_colour = "viridis",
-  point_shape = 16,
-  point_size = 3,
   margin = 10,
   scale = 1
 )
@@ -26,12 +29,8 @@ piper_plot(
 - samples:
 
   Data frame. Output from
-  [`fmt_minimal()`](https://bcgov.github.io/bcgwcat2/reference/fmt.md)
-  or
-  [`fetch_renmods()`](https://bcgov.github.io/bcgwcat2/reference/fetch_renmods.md).
-  If
   [`fetch_renmods()`](https://bcgov.github.io/bcgwcat2/reference/fetch_renmods.md)
-  samples will be first formatted with
+  or
   [`fmt_minimal()`](https://bcgov.github.io/bcgwcat2/reference/fmt.md).
 
 - group:
@@ -61,7 +60,21 @@ piper_plot(
   Logical. Whether to use Alkalinity
   (`alkalinity_total_4.5_as_caco3_meq/l`) for HCO3
   (`bicarbonate_alkalinity_as_caco3_meq/l`) if HCO3 is missing. Default
-  TRUE. Matches behaviour of `water_type()`.
+  TRUE. Matches behaviour of
+  [`water_type()`](https://bcgov.github.io/bcgwcat2/reference/water_type.md).
+
+- margin:
+
+  Numeric. Plot margin size in "pt". See
+  [`ggplot2::margin()`](https://ggplot2.tidyverse.org/reference/element.html).
+
+- scale:
+
+  Numeric. Scale text (axes titles and tick labels).
+
+- qc_valid:
+
+  Logical. Keep only valid data (charge balances \<=10)
 
 - point_colour:
 
@@ -77,19 +90,6 @@ piper_plot(
   Either a single value (applied to all), or a vector of values the same
   length as the number of `groups`.
 
-- margin:
-
-  Numeric. Plot margin size in "pt". See
-  [`ggplot2::margin()`](https://ggplot2.tidyverse.org/reference/element.html).
-
-- scale:
-
-  Numeric. Scale text (axes titles and tick labels).
-
-- qc_valid:
-
-  Logical. Keep only valid data (charge balances \<=10)
-
 ## Value
 
 ggplot Piper Plot
@@ -100,8 +100,5 @@ ggplot Piper Plot
 if (FALSE) { # interactive()
 s <- fetch_renmods(ems_ids = "E208101", date_range = c("2001-01-01", "2015-01-01"))
 piper_plot(s)
-
-ss <- fmt_minimal(s)
-piper_plot(ss)
 }
 ```

@@ -13,12 +13,8 @@ tbl_overview(samples, which)
 - samples:
 
   Data frame. Output from
-  [`fmt_minimal()`](https://bcgov.github.io/bcgwcat2/reference/fmt.md)
-  or
-  [`fetch_renmods()`](https://bcgov.github.io/bcgwcat2/reference/fetch_renmods.md).
-  If
   [`fetch_renmods()`](https://bcgov.github.io/bcgwcat2/reference/fetch_renmods.md)
-  samples will be first formatted with
+  or
   [`fmt_minimal()`](https://bcgov.github.io/bcgwcat2/reference/fmt.md).
 
 - which:
@@ -50,7 +46,7 @@ s <- fetch_renmods(
   ems_ids = "E102388",
   date_range = c("2026-01-01", "2027-01-01")
 )
-fmt_wide(s)
+tbl_overview(s, "rel")
 tbl_overview(fmt_wide(s), "rel")
 }
 ```

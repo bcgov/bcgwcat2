@@ -20,6 +20,9 @@ Useful links:
 
 Authors:
 
+- Steffi LaZerte <sel@steffilazerte.ca>
+  ([ORCID](https://orcid.org/0000-0002-7690-8360))
+
 - Andarge Baye <Andarge.Baye@gov.bc.ca>
 
 Other contributors:

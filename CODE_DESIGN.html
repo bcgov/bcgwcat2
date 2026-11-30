@@ -80,9 +80,9 @@
 <h2 id="data-pipeline">Data pipeline<a class="anchor" aria-label="anchor" href="#data-pipeline"></a></h2>
 <p>The core of the package doesn’t depend on Shiny. Data flows through these steps:</p>
 <ol style="list-style-type: decimal"><li>
-<strong><code><a href="reference/fetch_renmods.html">fetch_renmods()</a></code></strong> (<code>R/fetch.R</code>) connects through <code><a href="https://bcgov.github.io/renmods/reference/renmods_connect.html" class="external-link">renmods::renmods_connect()</a></code>, filters by <code>Location_ID</code> (EMS IDs, always converted to character) and by date range, then loads the result into memory. It returns the raw EnMoDS columns, which have TitleCase names.</li>
+<strong><code><a href="reference/fetch_renmods.html">fetch_renmods()</a></code></strong> (<code>R/fetch.R</code>) connects through <code><a href="https://bcgov.github.io/renmods/reference/renmods_connect.html" class="external-link">renmods::renmods_connect()</a></code>, filters by <code>Location_ID</code> (EMS IDs, always converted to character) and by date range, then loads the result into memory. By default it then formats the data with <code><a href="reference/fmt.html">fmt_minimal()</a></code>. With <code>raw = TRUE</code> it returns the raw EnMoDS columns instead, which have TitleCase names.</li>
 <li>
-<strong><code><a href="reference/fmt.html">fmt_minimal()</a></code></strong> (<code>R/format.R</code>) is the central formatter, and almost everything downstream expects its output. It selects columns, converts names to lower case and keeps only known parameters. It then runs <code>add_obs_wells()</code> → <code>add_bcgwcat_params()</code> → <code>add_meq()</code> → <code>add_placeholder()</code> → <code>add_charge_balance()</code> → <code>add_water_type()</code>.
+<strong><code><a href="reference/fmt.html">fmt_minimal()</a></code></strong> (<code>R/format.R</code>) is the central formatter, and almost everything downstream expects its output. It only accepts raw data (from <code>fetch_renmods(raw = TRUE)</code>). It selects columns, converts names to lower case and keeps only known parameters. It then runs <code>add_obs_wells()</code> → <code>add_bcgwcat_params()</code> → <code><a href="reference/meq.html">add_meq()</a></code> → <code>add_placeholder()</code> → <code><a href="reference/charge_balance.html">add_charge_balance()</a></code> → <code><a href="reference/water_type.html">add_water_type()</a></code>.
 <ul><li>The output is in <strong>long</strong> format: one row per location, date and parameter.</li>
 <li>Derived values are added as extra rows. These include meq values (<code>result_unit == "meq/l"</code>), charge balance and anion/cation sums.</li>
 </ul></li>
@@ -91,14 +91,20 @@
 <li>
 <strong>Calculations and outputs</strong>:
 <ul><li>
-<code>meq()</code>, <code>charge_balance()</code> and <code>water_type()</code> are in <code>R/calculations.R</code>.</li>
+<code><a href="reference/meq.html">meq()</a></code>, <code><a href="reference/charge_balance.html">charge_balance()</a></code>, <code><a href="reference/water_type.html">water_type()</a></code> and <code><a href="reference/dominant_water_types.html">dominant_water_types()</a></code> are in <code>R/calculations.R</code>. Each has an exported <code>add_</code> version (e.g., <code><a href="reference/meq.html">add_meq()</a></code>) that adds the results to the samples, documented on the same help page.</li>
 <li>Comparison with water quality guidelines is in <code>R/water_quality.R</code>.</li>
 <li>
 <code><a href="reference/stiff_plot.html">stiff_plot()</a></code> is in <code>R/plots.R</code>.</li>
 <li>The reactable tables are in <code>R/tables.R</code>.</li>
 </ul></li>
-</ol><p><code>check_samples()</code> (<code>R/checks.R</code>) validates inputs. If it receives raw output from <code><a href="reference/fetch_renmods.html">fetch_renmods()</a></code>, it applies <code><a href="reference/fmt.html">fmt_minimal()</a></code> automatically.</p>
-</div>
+</ol><p>Input checks are in <code>R/checks.R</code>. Functions never format raw data automatically:</p>
+<ul><li>
+<code>check_samples()</code> expects formatted (long) samples and aborts with a hint if it receives raw EnMoDS data.</li>
+<li>
+<code>check_samples_raw()</code> is used by <code><a href="reference/fmt.html">fmt_minimal()</a></code> and expects raw data.</li>
+<li>
+<code>check_samples_wide()</code> accepts formatted long or wide samples, and converts long samples with <code><a href="reference/fmt.html">fmt_wide()</a></code>.</li>
+</ul></div>
 <div class="section level2">
 <h2 id="data-assumptions">Data assumptions<a class="anchor" aria-label="anchor" href="#data-assumptions"></a></h2>
 <ul><li>A sample is considered an observation with a unique <code>Location_ID</code>, <code>Observed_Date_Time</code>, <code>Observed_Parameter_ID</code>, <code>QC_Type</code>, and (possibly) <code>Data_Classification</code>

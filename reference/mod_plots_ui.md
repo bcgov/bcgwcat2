@@ -8,10 +8,6 @@ Title
 mod_plots_ui(id = "plots")
 ```
 
-## Arguments
-
-- id:
-
 ## Value
 
 Shiny module UI
@@ -20,6 +16,6 @@ Shiny module UI
 
 ``` r
 if (FALSE) { # interactive()
-test_mod("water_quality")
+test_mod("plots", ems_ids = c("E298733", "E336585", "E335827"))
 }
 ```

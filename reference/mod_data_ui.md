@@ -8,10 +8,6 @@ Title
 mod_data_ui(id = "data")
 ```
 
-## Arguments
-
-- id:
-
 ## Value
 
 Shiny module UI

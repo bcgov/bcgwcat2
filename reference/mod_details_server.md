@@ -14,15 +14,6 @@ mod_details_server(id = "details", ...)
 
   Character. Shiny module ID
 
-- ...:
-
 ## Value
 
 Shiny module server
-
-## Examples
-
-``` r
-if (FALSE) { # interactive()
-}
-```

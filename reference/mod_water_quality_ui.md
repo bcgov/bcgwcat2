@@ -8,10 +8,6 @@ Title
 mod_water_quality_ui(id = "water_quality")
 ```
 
-## Arguments
-
-- id:
-
 ## Examples
 
 ``` r

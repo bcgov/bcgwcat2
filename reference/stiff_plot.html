@@ -47,10 +47,12 @@
     <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">stiff_plot</span><span class="op">(</span></span>
 <span>  <span class="va">samples</span>,</span>
 <span>  group <span class="op">=</span> <span class="st">"location_id"</span>,</span>
-<span>  colour <span class="op">=</span> <span class="st">"viridis"</span>,</span>
+<span>  colour <span class="op">=</span> <span class="st">"location_id"</span>,</span>
+<span>  colour_scale <span class="op">=</span> <span class="st">"viridis"</span>,</span>
 <span>  legend_position <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.9</span>, <span class="fl">0.8</span><span class="op">)</span>,</span>
-<span>  legend_title <span class="op">=</span> <span class="va">group</span>,</span>
+<span>  legend_title <span class="op">=</span> <span class="fu">pretty_names</span><span class="op">(</span><span class="va">colour</span><span class="op">)</span>,</span>
 <span>  qc_valid_only <span class="op">=</span> <span class="cn">TRUE</span>,</span>
+<span>  qc_omit_outliers <span class="op">=</span> <span class="cn">FALSE</span>,</span>
 <span>  qc_with_alkalinity <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  margin <span class="op">=</span> <span class="fl">10</span></span>
 <span><span class="op">)</span></span></code></pre></div>
@@ -61,8 +63,7 @@
 
 
 <dl><dt id="arg-samples">samples<a class="anchor" aria-label="anchor" href="#arg-samples"></a></dt>
-<dd><p>Data frame. Output from <code><a href="fmt.html">fmt_minimal()</a></code> or <code><a href="fetch_renmods.html">fetch_renmods()</a></code>.
-If <code><a href="fetch_renmods.html">fetch_renmods()</a></code> samples will be first formatted with <code><a href="fmt.html">fmt_minimal()</a></code>.</p></dd>
+<dd><p>Data frame. Output from <code><a href="fetch_renmods.html">fetch_renmods()</a></code> or <code><a href="fmt.html">fmt_minimal()</a></code>.</p></dd>
 
 
 <dt id="arg-group">group<a class="anchor" aria-label="anchor" href="#arg-group"></a></dt>
@@ -81,11 +82,16 @@ and y to specify an exact position.</p></dd>
 <dd><p>Character. Title of legend. Defaults to <code>group</code>.</p></dd>
 
 
+<dt id="arg-qc-omit-outliers">qc_omit_outliers<a class="anchor" aria-label="anchor" href="#arg-qc-omit-outliers"></a></dt>
+<dd><p>Logical. Whether to omit outliers by looking at dominant
+water types (see <code>?dominant_water_types()</code>). Default TRUE.</p></dd>
+
+
 <dt id="arg-qc-with-alkalinity">qc_with_alkalinity<a class="anchor" aria-label="anchor" href="#arg-qc-with-alkalinity"></a></dt>
 <dd><p>Logical. Whether to use Alkalinity
 (<code>alkalinity_total_4.5_as_caco3_meq/l</code>) for HCO3
 (<code>bicarbonate_alkalinity_as_caco3_meq/l</code>) if HCO3 is missing. Default TRUE.
-Matches behaviour of <code>water_type()</code>.</p></dd>
+Matches behaviour of <code><a href="water_type.html">water_type()</a></code>.</p></dd>
 
 
 <dt id="arg-margin">margin<a class="anchor" aria-label="anchor" href="#arg-margin"></a></dt>

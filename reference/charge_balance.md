@@ -1,15 +1,22 @@
 # Calculate charge balance
 
-Calculates charge balances based on ALS formula. **Note:** Original EMS
-charge balances, anion sums and cation sums will be renamed to
+This function is not normally used on it's own, as it is applied as part
+of [`fmt_minimal()`](https://bcgov.github.io/bcgwcat2/reference/fmt.md)
+during a call to
+[`fetch_renmods()`](https://bcgov.github.io/bcgwcat2/reference/fetch_renmods.md).
+It calculates charge balances based on ALS formula. **Note:** Original
+EMS charge balances, anion sums and cation sums are renamed to
 `charge_balance_enmods`, `anion_sum_enmods`, `cation_sum_enmods`,
-respectively, when these are added to samples data (see
-[`fmt_minimal()`](https://bcgov.github.io/bcgwcat2/reference/fmt.md)).
+respectively. It requires
+[`meq()`](https://bcgov.github.io/bcgwcat2/reference/meq.md) values to
+work.
 
 ## Usage
 
 ``` r
 charge_balance(samples)
+
+add_charge_balance(samples)
 ```
 
 ## Arguments
@@ -17,17 +24,15 @@ charge_balance(samples)
 - samples:
 
   Data frame. Output from
-  [`fmt_minimal()`](https://bcgov.github.io/bcgwcat2/reference/fmt.md)
-  or
-  [`fetch_renmods()`](https://bcgov.github.io/bcgwcat2/reference/fetch_renmods.md).
-  If
-  [`fetch_renmods()`](https://bcgov.github.io/bcgwcat2/reference/fetch_renmods.md)
-  samples will be first formatted with
-  [`fmt_minimal()`](https://bcgov.github.io/bcgwcat2/reference/fmt.md).
+  [`fmt_base()`](https://bcgov.github.io/bcgwcat2/reference/fmt.md) with
+  MEQ values added (see
+  [`add_meq()`](https://bcgov.github.io/bcgwcat2/reference/meq.md)).
 
 ## Value
 
-Data frame with only cation and anion sums, and charge balance values.
+Data frame with only cation and anion sums, and charge balance values
+(`charge_balance()`), or samples with these values added
+(`add_charge_balance()`).
 
 ## Details
 
@@ -61,20 +66,42 @@ values for cations or anions are missing the charge balance is `NA`.
 If there are multiple measures for the same observation (i.e. repeated
 measures), we use the mean MEQ value for that parameter.
 
+**`charge_balance()`** returns only the anion sums, cation sums and
+charge balances.
+
+**`add_charge_balance()`** adds these values to the samples as extra
+rows, replacing any previously calculated values. It also adds empty
+placeholder rows for the EnMoDS values (`charge_balance_enmods`,
+`anion_sum_enmods`, `cation_sum_enmods`) if they are missing.
+
 ## Examples
 
 ``` r
 if (FALSE) { # interactive()
 s <- fetch_renmods(
   ems_ids = c("1401030", "1401377"),
-  date_range = c("2020-01-01", "2022-02-01")
-)
-charge_balance(s)
+  date_range = c("2020-01-01", "2022-02-01"),
+  raw = TRUE
+) |>
+fmt_base() |>
+add_meq()
+
+s |>
+  charge_balance() |>
+  dplyr::select(bcgwcat_param, result_value, result_unit)
 
 s <- fetch_renmods(
   ems_ids = "E102388",
-  date_range = c("2026-01-01", "2027-01-01")
-)
-charge_balance(s)
+  date_range = c("2026-01-01", "2027-01-01"),
+  raw = TRUE
+) |>
+fmt_base() |>
+add_meq()
+
+s |>
+  charge_balance() |>
+  dplyr::select(bcgwcat_param, result_value, result_unit)
+
+  add_charge_balance(s)
 }
 ```

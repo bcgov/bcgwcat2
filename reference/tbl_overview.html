@@ -52,8 +52,7 @@
 
 
 <dl><dt id="arg-samples">samples<a class="anchor" aria-label="anchor" href="#arg-samples"></a></dt>
-<dd><p>Data frame. Output from <code><a href="fmt.html">fmt_minimal()</a></code> or <code><a href="fetch_renmods.html">fetch_renmods()</a></code>.
-If <code><a href="fetch_renmods.html">fetch_renmods()</a></code> samples will be first formatted with <code><a href="fmt.html">fmt_minimal()</a></code>.</p></dd>
+<dd><p>Data frame. Output from <code><a href="fetch_renmods.html">fetch_renmods()</a></code> or <code><a href="fmt.html">fmt_minimal()</a></code>.</p></dd>
 
 
 <dt id="arg-which">which<a class="anchor" aria-label="anchor" href="#arg-which"></a></dt>
@@ -85,7 +84,7 @@ otherwise all are included.</p></dd>
 <span class="r-in"><span>  ems_ids <span class="op">=</span> <span class="st">"E102388"</span>,</span></span>
 <span class="r-in"><span>  date_range <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"2026-01-01"</span>, <span class="st">"2027-01-01"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu"><a href="fmt.html">fmt_wide</a></span><span class="op">(</span><span class="va">s</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">tbl_overview</span><span class="op">(</span><span class="va">s</span>, <span class="st">"rel"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">tbl_overview</span><span class="op">(</span><span class="fu"><a href="fmt.html">fmt_wide</a></span><span class="op">(</span><span class="va">s</span><span class="op">)</span>, <span class="st">"rel"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">}</span></span></span>
 </code></pre></div>
