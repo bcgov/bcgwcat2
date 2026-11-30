@@ -29,7 +29,7 @@ Imports:
     purrr,
     reactable,
     readr,
-    renmods (>= 0.0.2),
+    renmods (>= 0.0.4),
     rlang,
     shiny (>= 1.14.0),
     shinyjs,
