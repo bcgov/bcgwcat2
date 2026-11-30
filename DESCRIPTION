@@ -37,7 +37,7 @@ Imports:
     tidyr,
     viridisLite
 Remotes: 
-    bcgov/renmods (>= 0.0.4)
+    bcgov/renmods
 Suggests: 
     roxygen2,
     testthat (>= 3.0.0),
